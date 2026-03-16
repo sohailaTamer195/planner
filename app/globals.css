@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-terracotta: #c1603a;
+  --color-warm-sand: #f2ebe0;
+  --color-charcoal: #1e1c1a;
+  --color-muted-clay: #a0522d;
+
+  --background: var(--color-warm-sand);
+  --foreground: var(--color-charcoal);
 }
 
 @theme inline {
+  --color-terracotta: var(--color-terracotta);
+  --color-warm-sand: var(--color-warm-sand);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted-clay: var(--color-muted-clay);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.animate-rise-in {
+  animation: rise-in 420ms ease-out both;
 }
