@@ -33,9 +33,7 @@ export default function Home() {
 
     const endpoint = mode === "login" ? "/api/auth/login" : "/api/auth/signup";
     const payload =
-      mode === "login"
-        ? { username, password }
-        : { username, password, track };
+      mode === "login" ? { username, password } : { username, password, track };
 
     try {
       const response = await fetch(endpoint, {
@@ -74,58 +72,74 @@ export default function Home() {
           </p>
           <h1 className="max-w-xl text-4xl font-black leading-tight md:text-6xl">
             Plan Your Week.
-            <span className="block text-muted-clay">Study With Consistency.</span>
+            <span className="block text-muted-clay">
+              Study With Consistency.
+            </span>
           </h1>
           <p className="max-w-xl text-base leading-7 text-charcoal/85 md:text-lg">
-            Log in or create an account, choose your track, then organize tasks by day,
-            mark completed work, and move unfinished tasks to stay on schedule.
+            Log in or create an account, choose your track, then organize tasks
+            by day, mark completed work, and move unfinished tasks to stay on
+            schedule.
           </p>
         </section>
 
-        <section className="rounded-3xl border border-muted-clay/35 bg-[#fff7ec] p-6 shadow-[0_15px_40px_rgba(30,28,26,0.12)] md:p-7">
-          <div className="mb-5 flex rounded-xl bg-warm-sand p-1">
+        <section className="rounded-3xl border border-muted-clay/35 bg-[#fff7ec] p-6 shadow-[0_15px_40px_rgba(30,28,26,0.12)] md:p-7 animate-rise-in">
+          {/* Tab Switcher with smooth animation */}
+          <div className="relative mb-5 flex rounded-2xl bg-warm-sand p-1">
+            {/* Animated background indicator */}
+            <div
+              className="absolute inset-y-1 w-1/2 rounded-xl bg-charcoal transition-all duration-300 ease-out"
+              style={{
+                left: mode === "login" ? "4px" : "calc(50% + 4px)",
+              }}
+            />
+            {/* Tab buttons */}
             <button
               type="button"
               onClick={() => setMode("login")}
-              className={`w-1/2 rounded-lg px-4 py-2 text-sm font-bold transition-colors ${
-                mode === "login"
-                  ? "bg-charcoal text-warm-sand"
-                  : "text-charcoal/75 hover:bg-charcoal/10"
-              }`}
+              className="relative z-10 w-1/2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-out"
+              style={{
+                color: mode === "login" ? "#f2ebe0" : "#a0522d",
+              }}
             >
               Login
             </button>
             <button
               type="button"
               onClick={() => setMode("signup")}
-              className={`w-1/2 rounded-lg px-4 py-2 text-sm font-bold transition-colors ${
-                mode === "signup"
-                  ? "bg-charcoal text-warm-sand"
-                  : "text-charcoal/75 hover:bg-charcoal/10"
-              }`}
+              className="relative z-10 w-1/2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-out"
+              style={{
+                color: mode === "signup" ? "#f2ebe0" : "#a0522d",
+              }}
             >
               Sign Up
             </button>
           </div>
 
           <form onSubmit={onSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="username" className="mb-1 block text-sm font-semibold">
+            <div className="animate-rise-in [animation-delay:0.05s]">
+              <label
+                htmlFor="username"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wide text-charcoal/70"
+              >
                 Username
               </label>
               <input
                 id="username"
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
-                className="w-full rounded-xl border border-muted-clay/35 bg-white px-4 py-2.5 outline-none focus:border-terracotta"
+                className="w-full rounded-2xl border border-muted-clay/35 bg-white px-4 py-2.5 font-medium text-charcoal outline-none transition-all duration-200 hover:border-muted-clay/50 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
                 placeholder="Enter username"
                 autoComplete="username"
                 required
               />
             </div>
 
-            <div>
-              <label htmlFor="password" className="mb-1 block text-sm font-semibold">
+            <div className="animate-rise-in [animation-delay:0.1s]">
+              <label
+                htmlFor="password"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wide text-charcoal/70"
+              >
                 Password
               </label>
               <input
@@ -133,23 +147,33 @@ export default function Home() {
                 type="password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-xl border border-muted-clay/35 bg-white px-4 py-2.5 outline-none focus:border-terracotta"
+                className="w-full rounded-2xl border border-muted-clay/35 bg-white px-4 py-2.5 font-medium text-charcoal outline-none transition-all duration-200 hover:border-muted-clay/50 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
                 placeholder="At least 6 characters"
-                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
                 required
               />
             </div>
 
-            {mode === "signup" ? (
-              <div>
-                <label htmlFor="track" className="mb-1 block text-sm font-semibold">
+            {/* Track/Section selector - smooth height transition */}
+            <div
+              className={`overflow-hidden transition-all duration-300 ease-out ${
+                mode === "signup" ? "max-h-24 opacity-100" : "max-h-0 opacity-0"
+              }`}
+            >
+              <div className="pt-4">
+                <label
+                  htmlFor="track"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-wide text-charcoal/70"
+                >
                   Track / Section
                 </label>
                 <select
                   id="track"
                   value={track}
                   onChange={(event) => setTrack(event.target.value as Track)}
-                  className="w-full rounded-xl border border-muted-clay/35 bg-white px-4 py-2.5 outline-none focus:border-terracotta"
+                  className="w-full cursor-pointer rounded-2xl border border-muted-clay/35 bg-white px-4 py-2.5 font-medium text-charcoal outline-none transition-all duration-200 hover:border-muted-clay/50 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20"
                 >
                   {TRACKS.map((trackOption) => (
                     <option key={trackOption} value={trackOption}>
@@ -158,10 +182,13 @@ export default function Home() {
                   ))}
                 </select>
               </div>
-            ) : null}
+            </div>
 
             {error ? (
-              <p className="rounded-lg bg-terracotta/10 px-3 py-2 text-sm font-medium text-muted-clay">
+              <p className="animate-rise-in flex items-center gap-2 rounded-2xl border border-terracotta/30 bg-terracotta/10 px-4 py-2.5 text-sm font-medium text-muted-clay">
+                <span aria-hidden="true" className="text-lg">
+                  ⚠
+                </span>
                 {error}
               </p>
             ) : null}
@@ -169,9 +196,16 @@ export default function Home() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-warm-sand transition-colors hover:bg-muted-clay disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full animate-rise-in rounded-2xl bg-terracotta px-4 py-3 text-sm font-bold text-warm-sand transition-all duration-200 hover:bg-muted-clay hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:-translate-y-0"
+              style={{
+                animationDelay: mode === "signup" ? "0.25s" : "0.15s",
+              }}
             >
-              {loading ? "Please wait..." : mode === "login" ? "Login" : "Create Account"}
+              {loading
+                ? "Please wait..."
+                : mode === "login"
+                  ? "Login"
+                  : "Create Account"}
             </button>
           </form>
         </section>
